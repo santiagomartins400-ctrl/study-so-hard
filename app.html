@@ -182,6 +182,39 @@ dialog::backdrop{background:rgba(15,23,42,.35);-webkit-backdrop-filter:blur(3px)
 dialog h2{margin:0 0 6px}
 dialog p{color:var(--muted);font-size:.9rem}
 
+/* Testes, plano e animações */
+.vista.ativa>*{animation:sobe .45s cubic-bezier(.2,.7,.2,1) both}
+.vista.ativa>*:nth-child(2){animation-delay:.05s}
+.vista.ativa>*:nth-child(3){animation-delay:.1s}
+.vista.ativa>*:nth-child(4){animation-delay:.15s}
+.vista.ativa>*:nth-child(5){animation-delay:.2s}
+.btn{transition:background var(--transicao),border-color var(--transicao),opacity var(--transicao),transform var(--transicao),box-shadow var(--transicao)}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn.principal:hover:not(:disabled){box-shadow:0 6px 18px var(--accent-suave)}
+.ficheiro{transition:transform .25s,box-shadow .25s}
+.ficheiro:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
+.anel-ok{animation:respira 3.2s ease-in-out infinite}
+.linha-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.linha-topo h2{margin:0}
+.lista-testes{display:grid;gap:10px}
+.teste-linha{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-solido);animation:sobe .4s cubic-bezier(.2,.7,.2,1) both;transition:transform .2s,box-shadow .2s}
+.teste-linha:hover{transform:translateX(3px);box-shadow:var(--sombra)}
+.teste-data{width:56px;height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--accent-suave);color:var(--accent);flex:0 0 auto}
+.teste-data .dia{font-size:1.2rem;font-weight:700;line-height:1}
+.teste-data .mes{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.teste-data.perto{background:var(--perigo-suave);color:var(--perigo)}
+.teste-info{flex:1;min-width:0}
+.teste-info h3{margin:0}
+.teste-info p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.proximo{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);margin:-8px 0 24px}
+.ponto{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto;animation:pulsa 2s infinite}
+.dia-plano{padding:14px 0;border-top:1px solid var(--line);animation:sobe .4s cubic-bezier(.2,.7,.2,1) both}
+.dia-plano h3{margin-bottom:6px}
+.lista-plano{margin:0;padding-left:1.2em}
+.lista-plano li{margin-bottom:4px}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(109,92,255,.45)}70%{box-shadow:0 0 0 8px rgba(109,92,255,0)}100%{box-shadow:0 0 0 0 rgba(109,92,255,0)}}
 @keyframes deriva{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(3vmax,2vmax,0)}}
 @keyframes entra{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
@@ -215,6 +248,7 @@ dialog p{color:var(--muted);font-size:.9rem}
         <button class="tab" type="button" data-vista="inicio" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
         <button class="tab" type="button" data-vista="estudo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Dúvidas</span></button>
         <button class="tab" type="button" data-vista="cartoes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="13" height="12" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v10"/></svg><span>Cartões</span></button>
+        <button class="tab" type="button" data-vista="testes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Testes</span></button>
     </div>
     <div class="nav-grupo">
       <span class="nav-rotulo">Conta</span>
@@ -234,6 +268,8 @@ dialog p{color:var(--muted);font-size:.9rem}
       </div>
       <button class="btn hero-btn" type="button" data-vista-link="estudo">Tirar uma dúvida</button>
     </div>
+
+    <p id="proximo-teste" class="proximo" hidden></p>
 
     <section class="card passos-guia" aria-label="Como funciona">
       <h2>Como funciona</h2>
@@ -295,6 +331,35 @@ dialog p{color:var(--muted);font-size:.9rem}
         <button id="btn-gerar" class="btn principal" type="button">Gerar 8 cartões</button>
       </div>
       <div id="area-cartoes"></div>
+    </div>
+  </section>
+
+  <section id="testes" class="vista" aria-labelledby="t-testes">
+    <h1 id="t-testes">Testes e exames</h1>
+    <p class="sub">Regista as datas e deixa o agente de estudo montar um plano até lá.</p>
+
+    <div class="card">
+      <h2>Novo teste</h2>
+      <div class="linha-form">
+        <input id="teste-disc" class="campo" maxlength="40" placeholder="Disciplina, ex.: Biologia" aria-label="Disciplina">
+        <input id="teste-tema" class="campo" maxlength="80" placeholder="Tema ou capítulos" aria-label="Tema">
+        <input id="teste-data" class="campo" type="date" aria-label="Data do teste">
+        <button id="btn-add-teste" class="btn principal" type="button">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="linha-topo">
+        <h2>Próximos testes</h2>
+        <button id="btn-plano" class="btn principal" type="button">Criar plano com o agente</button>
+      </div>
+      <div id="lista-testes" class="lista-testes"></div>
+    </div>
+
+    <div class="card" id="area-plano" hidden style="margin-top:12px">
+      <h2>Plano de estudo</h2>
+      <p class="sub">Gerado pela IA a partir das tuas datas. Confirma os detalhes antes de confiar.</p>
+      <div id="conteudo-plano"></div>
     </div>
   </section>
 
@@ -719,6 +784,7 @@ function mostrar(nome) {
     else t.removeAttribute('aria-current');
   });
   if (nome === 'estudo') renderConversa();
+  if (nome === 'testes') { renderTestes(); renderPlano(); }
   if (nome === 'cartoes') renderCartoes();
 }
 
@@ -1126,6 +1192,186 @@ async function apagarTudo() {
   renderCartoes();
 }
 
+/* ---------- Testes e agente de plano ---------- */
+const CHAVE_TESTES = 'testes';
+const CHAVE_PLANO = 'plano';
+
+function obterTestes() {
+  const lista = lsLer(CHAVE_TESTES, []);
+  return Array.isArray(lista) ? lista.filter((t) => t && typeof t.data === 'string' && t.id) : [];
+}
+
+function guardarTestes(lista) {
+  return lsEscrever(CHAVE_TESTES, lista);
+}
+
+function dataLocal(data) {
+  const [a, m, d] = data.split('-').map(Number);
+  return new Date(a, m - 1, d);
+}
+
+function hojeISO() {
+  const agora = new Date();
+  return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
+}
+
+function diasAte(data) {
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  return Math.round((dataLocal(data) - hoje) / 86400000);
+}
+
+function textoDias(n) {
+  if (n < 0) return 'Já passou';
+  if (n === 0) return 'Hoje';
+  if (n === 1) return 'Amanhã';
+  return `Faltam ${n} dias`;
+}
+
+function testesFuturos() {
+  return obterTestes().filter((t) => diasAte(t.data) >= 0).sort((a, b) => a.data.localeCompare(b.data));
+}
+
+function adicionarTeste() {
+  const disciplina = $('#teste-disc').value.trim();
+  const tema = $('#teste-tema').value.trim();
+  const data = $('#teste-data').value;
+  if (!disciplina || !data) {
+    toast('Indica pelo menos a disciplina e a data.', 'aviso');
+    return;
+  }
+  const lista = obterTestes();
+  lista.push({ id: uid(), disciplina: disciplina.slice(0, 40), tema: tema.slice(0, 80), data });
+  if (guardarTestes(lista)) {
+    $('#teste-disc').value = '';
+    $('#teste-tema').value = '';
+    $('#teste-data').value = '';
+    toast('Teste guardado.');
+    renderTestes();
+    atualizarProximo();
+  }
+}
+
+async function apagarTeste(teste) {
+  const confirmado = await confirmar(
+    'Apagar este teste?',
+    `«${teste.disciplina}» de ${dataLocal(teste.data).toLocaleDateString('pt-PT')} sai da lista. Esta ação não pode ser desfeita.`,
+    'Apagar'
+  );
+  if (!confirmado) return;
+  guardarTestes(obterTestes().filter((t) => t.id !== teste.id));
+  renderTestes();
+  atualizarProximo();
+}
+
+function renderTestes() {
+  const lista = $('#lista-testes');
+  if (!lista) return;
+  lista.replaceChildren();
+  const testes = obterTestes().sort((a, b) => a.data.localeCompare(b.data));
+  if (!testes.length) {
+    lista.append(el('p', { class: 'vazio', text: 'Ainda não tens testes marcados. Adiciona o primeiro acima.' }));
+    return;
+  }
+  testes.forEach((t, i) => {
+    const dias = diasAte(t.data);
+    const dia = dataLocal(t.data);
+    lista.append(el('div', { class: 'teste-linha', style: `animation-delay:${i * 60}ms` },
+      el('div', { class: 'teste-data' + (dias >= 0 && dias <= 7 ? ' perto' : '') },
+        el('span', { class: 'dia', text: String(dia.getDate()) }),
+        el('span', { class: 'mes', text: dia.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '') })),
+      el('div', { class: 'teste-info' },
+        el('h3', { text: t.disciplina }),
+        el('p', { text: (t.tema ? t.tema + ' · ' : '') + textoDias(dias) })),
+      el('button', { class: 'btn perigo', type: 'button', text: 'Apagar', onclick: () => apagarTeste(t) })));
+  });
+}
+
+function atualizarProximo() {
+  const aviso = $('#proximo-teste');
+  if (!aviso) return;
+  const proximo = testesFuturos()[0];
+  if (!proximo) {
+    aviso.hidden = true;
+    return;
+  }
+  aviso.replaceChildren(
+    el('span', { class: 'ponto', 'aria-hidden': 'true' }),
+    document.createTextNode(`Próximo teste: ${proximo.disciplina}${proximo.tema ? ' — ' + proximo.tema : ''} · ${textoDias(diasAte(proximo.data))}`)
+  );
+  aviso.hidden = false;
+}
+
+async function gerarPlano() {
+  const testes = testesFuturos();
+  if (!testes.length) {
+    toast('Adiciona primeiro um teste com data futura.', 'aviso');
+    return;
+  }
+  const botao = $('#btn-plano');
+  const area = $('#area-plano');
+  const conteudo = $('#conteudo-plano');
+  botao.disabled = true;
+  area.hidden = false;
+  conteudo.replaceChildren(el('p', { class: 'sub a-pensar', text: 'A preparar o plano' }));
+
+  try {
+    const hoje = hojeISO();
+    const dados = testes.map((t) => ({ disciplina: t.disciplina, tema: t.tema, data: t.data, dias: diasAte(t.data) }));
+    const raw = await perguntarIA([
+      {
+        role: 'system',
+        content: 'És um agente de planeamento de estudo para alunos, em português europeu. Distribui sessões de estudo pelos dias até cada teste, com mais sessões nos testes mais próximos e uma pausa de descanso antes de cada teste. Nunca marques mais de duas sessões no mesmo dia, e cada sessão tem entre 30 e 60 minutos. Usa apenas datas de hoje até ao dia do último teste. Responde apenas com JSON no formato {"plano":[{"data":"AAAA-MM-DD","disciplina":"...","tarefa":"...","minutos":45}]}.'
+      },
+      { role: 'user', content: `Hoje é ${hoje}. Testes:\n${JSON.stringify(dados, null, 2)}` }
+    ], true);
+
+    let plano;
+    try {
+      plano = JSON.parse(raw).plano;
+    } catch (e) {
+      throw new Error('O agente devolveu um plano que não consegui ler. Tenta outra vez.');
+    }
+    const itens = (Array.isArray(plano) ? plano : [])
+      .filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.data) && typeof x.tarefa === 'string')
+      .slice(0, 60);
+    if (!itens.length) throw new Error('O plano ficou vazio. Tenta outra vez.');
+    lsEscrever(CHAVE_PLANO, { criadoEm: hoje, itens });
+    renderPlano();
+  } catch (e) {
+    conteudo.replaceChildren(el('p', { class: 'bolha erro', text: e.message }));
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+function renderPlano() {
+  const area = $('#area-plano');
+  const conteudo = $('#conteudo-plano');
+  if (!area || !conteudo) return;
+  const guardado = lsLer(CHAVE_PLANO, null);
+  const itens = guardado && Array.isArray(guardado.itens) ? guardado.itens : [];
+  if (!itens.length) {
+    area.hidden = true;
+    conteudo.replaceChildren();
+    return;
+  }
+  area.hidden = false;
+  const porDia = new Map();
+  for (const it of itens) {
+    if (!porDia.has(it.data)) porDia.set(it.data, []);
+    porDia.get(it.data).push(it);
+  }
+  const dias = [...porDia.keys()].sort();
+  conteudo.replaceChildren(...dias.map((d, i) => el('div', { class: 'dia-plano', style: `animation-delay:${i * 50}ms` },
+    el('h3', { text: (() => { const t = dataLocal(d).toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' }); return t.charAt(0).toUpperCase() + t.slice(1); })() }),
+    el('ul', { class: 'lista-plano' }, ...porDia.get(d).map((it) => {
+      const minutos = Math.min(Math.max(parseInt(it.minutos, 10) || 30, 15), 120);
+      return el('li', {}, el('strong', { text: it.disciplina || 'Estudo' }),
+        document.createTextNode(` · ${it.tarefa} (${minutos} min)`));
+    })))));
+}
+
 /* ---------- Ligação de eventos ---------- */
 function ligarEventos() {
   $$('.tab').forEach((t) => t.addEventListener('click', () => mostrar(t.dataset.vista)));
@@ -1161,6 +1407,8 @@ function ligarEventos() {
   });
 
   $('#btn-limpar-chat').addEventListener('click', limparChat);
+  $('#btn-add-teste').addEventListener('click', adicionarTeste);
+  $('#btn-plano').addEventListener('click', gerarPlano);
   $('#sel-cartoes').addEventListener('change', (e) => {
     estado.selCartoes = e.target.value;
     estado.cartoes = [];
@@ -1191,6 +1439,9 @@ function ligarEventos() {
 ligarEventos();
 preencherDefinicoes();
 carregarFicheiros();
+renderTestes();
+renderPlano();
+atualizarProximo();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => { /* funciona sem cache offline */ });
 }
